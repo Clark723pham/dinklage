@@ -1,4 +1,4 @@
-# Dinklage — Pickleball Court Monitoring & Reservation System
+# Dinklage: Pickleball Court Monitoring & Reservation System
 **IT311: Information Assurance and Security (Performance Innovative Task)**  
 **Team:** AmaSing Software Developer Group
 
@@ -18,6 +18,11 @@ We built the security foundation first using a pure **PHP + MySQL (Laragon)** st
 3. Open **HeidiSQL** (click **Database** in Laragon), open the Tables.sql, and run the query inside:
 
 
-
 ## Current Database ERD (12/5/2026)
 ![Project Screenshot](images/database.png)
+
+## Current Web UI (12/5/2026)
+![Project Screenshot](images/index.jpeg)
+![Project Screenshot](images/login.jpeg)
+![Project Screenshot](images/register.jpeg)
+![Project Screenshot](images/audit.jpeg)
