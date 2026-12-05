@@ -1,0 +1,225 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #113622;
+}
+
+/* Top Navigation Bar */
+.navbar {
+    background-color: #113622;
+    color: #ffffff;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #a3b8ac;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: 4px;
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    border-bottom: 2px solid #c4e812;
+}
+
+.btn-lime {
+    background-color: #c4e812;
+    color: #113622 !important;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-dark {
+    background-color: #113622;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 24px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-size: 15px;
+}
+
+.btn-dark:hover {
+    background-color: #194d31;
+}
+
+/* Page Layout & Cards */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+h1.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #113622;
+}
+
+.card {
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    padding: 28px;
+    background-color: #ffffff;
+}
+
+.form-card {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Alerts & Lockout Box */
+.alert-error {
+    background-color: #fde8e8;
+    border: 1px solid #f8b4b4;
+    color: #9b1c1c;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background-color: #def7ec;
+    border: 1px solid #84e1bc;
+    color: #03543f;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.lockout-card {
+    border: 1px solid #b91c1c;
+    border-radius: 14px;
+    padding: 28px;
+    background-color: #ffffff;
+}
+
+.lockout-title {
+    color: #b91c1c;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.lockout-timer-box {
+    background-color: #eab8b8;
+    color: #9b1c1c;
+    padding: 14px 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin: 18px 0;
+}
+
+/* Audit Log Table & Badges */
+.filter-pills {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pill {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid #113622;
+    background-color: #ffffff;
+    color: #113622;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.pill.active {
+    background-color: #113622;
+    color: #ffffff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    color: #6b7280;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #9ca3af;
+}
+
+td {
+    padding: 14px 0;
+    font-size: 14px;
+}
+
+.badge-success {
+    background-color: #84e1bc;
+    color: #03543f;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-failed {
+    background-color: #f88379;
+    color: #771d1d;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
