@@ -7,20 +7,9 @@ const FIRST_HOUR = 8;    // 8 AM
 const LAST_HOUR  = 21;   // 9 PM slot, ends 10 PM
 const DAYS_SHOWN = 5;
 
-if (empty($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
-}
-
 function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES); }
 
 function isStaff() { return in_array($_SESSION['role'] ?? '', ['Admin', 'Staff'], true); }
-
-function checkCsrf() {
-    if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
-        http_response_code(403);
-        die("Invalid request. Go back, refresh the page and try again.");
-    }
-}
 
 // ----- AES-256-GCM for sensitive fields -----
 // The key lives in its own file, never in the database. It is created on first use.

@@ -6,7 +6,6 @@ if (!$user_id) { header("Location: login.php"); exit(); }
 $staff = isStaff();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    checkCsrf();
     $email  = $_SESSION['email'];
     $id     = intval($_POST['id'] ?? 0);
     $action = $_POST['action'] ?? '';
@@ -91,7 +90,6 @@ unset($_SESSION['flash']);
                     <td>
                         <?php if ($r['status'] == 'Confirmed' && !slotStarted($r['booking_date'], $h)): ?>
                             <form method="POST" onsubmit="return confirm('Cancel this reservation?')">
-                                <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                                 <input type="hidden" name="action" value="cancel">
                                 <input type="hidden" name="id" value="<?= intval($r['id']) ?>">
                                 <button class="btn-outline">Cancel</button>
@@ -109,7 +107,6 @@ unset($_SESSION['flash']);
         <div class="card">
             <?php foreach ($courts as $c): ?>
                 <form method="POST" class="court-status">
-                    <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                     <input type="hidden" name="action" value="court">
                     <input type="hidden" name="id" value="<?= intval($c['id']) ?>">
                     <span><?= e($c['court_name']) ?>: <strong><?= e($c['status']) ?></strong></span>

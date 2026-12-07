@@ -6,13 +6,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'Admin') {
     header("Location: index.php");
     exit();
 }
-if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(32));
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
-        http_response_code(403);
-        die("Invalid request. Go back, refresh the page and try again.");
-    }
     $id     = intval($_POST['id'] ?? 0);
     $action = $_POST['action'] ?? '';
 
@@ -138,7 +133,6 @@ function when($d) { return date("M j, H:i", strtotime($d)); }
                 </dl>
                 <?php if ($current['status'] == 'Active'): ?>
                     <form method="POST" action="intrusion_alerts.php" class="intrusion-actions">
-                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
                         <input type="hidden" name="id" value="<?= intval($current['id']) ?>">
                         <button name="action" value="lock" class="btn-danger" <?= $registered ? '' : 'disabled title="Email is not registered"' ?>>Lock Account</button>
                         <button name="action" value="dismiss" class="btn-ghost">Dismiss</button>

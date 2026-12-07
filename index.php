@@ -18,7 +18,6 @@ function pageUrl($date, $hours, $court = 0, $time = 0) {
 // ---------- Confirm reservation ----------
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!$user_id) { header("Location: login.php"); exit(); }
-    checkCsrf();
 
     $court_id = intval($_POST['court_id'] ?? 0);
     $hour     = intval($_POST['hour'] ?? 0);
@@ -210,7 +209,6 @@ function courtParts($name) { return array_pad(explode(' - ', $name, 2), 2, ''); 
                 <a class="btn-confirm" href="login.php">Sign in to reserve</a>
             <?php else: ?>
                 <form method="POST" action="index.php">
-                    <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                     <input type="hidden" name="court_id" value="<?= intval($court_id) ?>">
                     <input type="hidden" name="date" value="<?= e($date) ?>">
                     <input type="hidden" name="hour" value="<?= intval($time) ?>">
